@@ -36,27 +36,8 @@ Apple did **not** shrink or exit China between FY2022 and FY2023 — it **layere
 | **Europe & EMEA** | `24 → 26` (+8.3%) | `16 → 15` | `29 → 32` |
 | **South Asia (India)** | `14 → 14` (0.0%) | `14 → 14` | `14 → 14` *(21.4% churn)* |
 
----
-
-## Resume-Ready Bullet Points (Tailored for Apple Roles)
-
-> **Option 1 — Supply Chain / Global Supply Management (GSM):**  
-> Analyzed Apple’s official FY2022 and FY2023 Supplier Lists (188 → 187 suppliers, 98% of direct spend, 29 countries), uncovering an +8.8% surge in global multi-hub layering (432 → 470 footprints) led by Vietnam (+10), South Korea (+8, +50% sites), Taiwan (+7), and Thailand (+6, zero exits) alongside a −18.8% U.S. supplier contraction (32 → 26).
-
-> **Option 2 — Business Intelligence / Data Analytics:**  
-> Built a zero-dependency interactive executive dashboard (HTML/CSS/JS + pure SVG) with automated Node.js reconciliation checks across all 203 unique suppliers and 29 countries, flagging reporting anomalies (Solvay `"China"` label, Infineon typo, and 4 suppliers reclassified from Hebei to Tianjin) and exporting audit-ready global CSVs.
-
-> **Option 3 — Operations / Strategy:**  
-> Quantified Apple’s China+1 shift across regional blocs — showing ASEAN footprints jumping +22.4% (98 → 120), China mainland holding 84.0% anchor share (151 → 157), and Triple-Hub suppliers (China + Vietnam + India) growing +66.7% (3 → 5).
 
 ---
-
-## Verification & Local Usage
-- **Open locally:** Double-click `index.html` in any modern browser.
-- **Re-run global audit & regenerate CSV:**
-  ```powershell
-  node scripts/verify_data.mjs
-  ```
 - **Live Portfolio Link:** https://princemathew10.github.io/apple-supplier-footprint/
 
 *Disclaimer: Independent portfolio project using publicly disclosed Apple Inc. Supplier Lists. Not affiliated with or endorsed by Apple Inc.*
