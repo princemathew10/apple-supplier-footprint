@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple Supplier Footprint Dashboard — FY2022 vs. FY2023</title>
+  <meta
+    name="description"
+    content="Interactive executive analysis comparing Apple's official FY2022 and FY2023 Supplier Lists (98% of direct spend) across China mainland, Vietnam, and India."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Frosted Top Navigation -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="15" viewBox="0 0 13 15" fill="none">
+            <path
+              d="M10.8 7.9c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6-.5 0-1.3-.6-2.2-.6-1.1 0-2.2.7-2.8 1.7-1.2 2-.3 5 .8 6.6.6.8 1.2 1.6 2.1 1.6.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.8 2-1.6.6-.9.9-1.8.9-1.9-.1 0-1.7-.6-1.7-2.6zM9.2 2.9c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.3-.7 2.1.8.1 1.6-.4 2.1-1z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span>Supplier Footprint <span class="brand-sub">· FY2022–FY2023</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#movement">Movement</a>
+        <a href="#clusters">Clusters</a>
+        <a href="#china-plus-one">China+1</a>
+        <a href="#directory">Directory</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-export-top" class="btn" type="button" title="Download full focus-market comparison CSV">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v8m0 0l-3-3m3 3l3-3M2.5 12.5v1a1 1 0 001 1h9a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Export CSV
+        </button>
+        <button id="btn-print" class="btn btn-primary" type="button" title="Print or save as PDF brief">
+          Print Brief
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Section 1: Executive Overview -->
+    <section id="overview" class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Official Apple Disclosures · 98% of Direct Spend Worldwide
+          </span>
+          <h1>Apple Supplier Footprint<br />China, Vietnam &amp; India</h1>
+          <p class="hero-subtitle">
+            A verified year-over-year comparison of Apple's FY2022 and FY2023 supplier lists—tracking manufacturing expansion, supplier churn, sub-national clusters, and China+1 diversification.
+          </p>
+        </div>
+      </div>
+
+      <div id="hero-meta-strip" class="hero-meta-strip"></div>
+
+      <!-- 4 Executive KPI Cards -->
+      <div id="kpi-grid" class="grid-4"></div>
+
+      <!-- 3-Bullet Executive Insights -->
+      <div id="insights-strip" class="insights-strip"></div>
+    </section>
+
+    <!-- Section 2: Footprint & Net Movement -->
+    <section id="movement" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 01 · Comparative Footprint</div>
+          <h2 class="section-title">Scale vs. Momentum Across Focus Markets</h2>
+          <p class="section-desc">
+            Switch metrics to compare unique supplier headcount, geographic reach across provinces/states, and total supplier-region sites, alongside gross entry and exit decomposition.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Grouped Bar Comparison -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">FY2022 vs. FY2023 Market Scale</h3>
+              <p class="card-subtitle">Hover bars for exact counts, global share, and YoY growth</p>
+            </div>
+            <div class="segmented" id="metric-toggle" role="tablist" aria-label="Comparison metric">
+              <button type="button" class="active" data-metric="suppliers" role="tab" aria-selected="true">Suppliers</button>
+              <button type="button" data-metric="provinces" role="tab" aria-selected="false">Provinces</button>
+              <button type="button" data-metric="sites" role="tab" aria-selected="false">Sites</button>
+            </div>
+          </div>
+          <div id="chart-footprint" class="chart-box"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#d1d1d6;"></span>FY2022</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--china);"></span>China mainland (FY23)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--vietnam);"></span>Vietnam (FY23)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--india);"></span>India (FY23)</span>
+          </div>
+        </article>
+
+        <!-- Churn Decomposition -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Supplier Churn &amp; Entry Pathways</h3>
+              <p class="card-subtitle">Distinguishing global supplier expansion vs. net-new onboarding and exits</p>
+            </div>
+          </div>
+          <div id="chart-churn" class="chart-box"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--vietnam);"></span>Entered (Existing Apple Supplier)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--china);"></span>Entered (New to Apple List)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Exited (Dropped Country Only)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#dc4c46;"></span>Exited (Left Apple List)</span>
+          </div>
+          <div class="chart-hint">Tip: Click any bar segment to filter the Supplier Directory below.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Sub-National Manufacturing Clusters -->
+    <section id="clusters" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 02 · Sub-National Geography</div>
+          <h2 class="section-title">Manufacturing Clusters &amp; Supplier Activity</h2>
+          <p class="section-desc">
+            Inspect province- and state-level supplier concentration alongside every supplier entering or exiting the selected market between FY2022 and FY2023.
+          </p>
+        </div>
+        <div class="segmented" id="cluster-toggle" role="tablist" aria-label="Select focus market">
+          <button type="button" data-country="China mainland" role="tab" aria-selected="false">China mainland</button>
+          <button type="button" class="active" data-country="Vietnam" role="tab" aria-selected="true">Vietnam</button>
+          <button type="button" data-country="India" role="tab" aria-selected="false">India</button>
+        </div>
+      </div>
+
+      <div class="grid-clusters">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="cluster-chart-title" class="card-title">Vietnam — Province &amp; City Footprint</h3>
+              <p id="cluster-chart-subtitle" class="card-subtitle">Unique suppliers listed per province/city (FY2022 vs. FY2023)</p>
+            </div>
+            <div id="cluster-badges"></div>
+          </div>
+          <div id="chart-clusters" class="chart-box"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#c7c7cc;border-radius:50%;"></span>FY2022 count</span>
+            <span class="legend-item"><span id="cluster-legend-dot" class="legend-swatch" style="background:var(--vietnam);border-radius:50%;"></span>FY2023 count</span>
+            <span class="legend-item"><span class="pill pill-pos" style="padding:1px 6px;font-size:10px;">New</span>Brand-new hub in FY2023</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header" style="margin-bottom:12px;">
+            <div>
+              <h3 id="activity-title" class="card-title">Market Movement Feed</h3>
+              <p class="card-subtitle">Click any supplier to view its full global footprint diff</p>
+            </div>
+          </div>
+          <div id="activity-summary" class="activity-summary-row"></div>
+          <div id="activity-callout" class="activity-callout" hidden></div>
+          <div id="activity-feed" class="activity-scroll"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: China+1 Diversification & Global Context -->
+    <section id="china-plus-one" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 03 · Diversification &amp; Global Rank</div>
+          <h2 class="section-title">China+1 Adoption &amp; Global Manufacturing Context</h2>
+          <p class="section-desc">
+            Tracking how Apple's core suppliers pair China mainland with Vietnam and India, and where these three markets rank among Apple's top 10 manufacturing countries worldwide.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">China+1 Footprint Overlap</h3>
+              <p class="card-subtitle">Unique suppliers by focus-market combination (FY2022 vs. FY2023)</p>
+            </div>
+          </div>
+          <div id="overlap-container" class="overlap-list"></div>
+          <div class="triple-hub-box">
+            <h4 class="triple-hub-title">
+              Triple-Hub Suppliers (China + India + Vietnam)
+              <span class="pill pill-triple tabular" id="triple-hub-pill">3 → 5 (+66.7%)</span>
+            </h4>
+            <div id="triple-hub-chips" class="chip-group"></div>
+            <p class="chart-hint" style="margin-top:9px;">
+              Dashed chips joined the Triple-Hub tier in FY2023. Click any supplier to inspect all countries.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Global Top 10 Manufacturing Countries</h3>
+              <p class="card-subtitle">Unique suppliers across all 188 (FY22) &amp; 187 (FY23) global suppliers</p>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Country / Region</th>
+                  <th>FY22 → FY23</th>
+                  <th class="country-bar-cell">Relative Scale</th>
+                  <th style="text-align:right;">Net</th>
+                </tr>
+              </thead>
+              <tbody id="global-top10-body"></tbody>
+            </table>
+          </div>
+          <div id="india-rank-note" class="chart-hint"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Supplier Directory -->
+    <section id="directory" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Section 04 · Audit Trail</div>
+          <h2 class="section-title">Interactive Supplier Directory</h2>
+          <p class="section-desc">
+            Search and filter all 173 suppliers with manufacturing presence in China mainland, Vietnam, or India in either FY2022 or FY2023. Click any row for a full global comparison.
+          </p>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="filter-toolbar">
+          <div class="filter-row">
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                placeholder="Search supplier name, province, or state (e.g., Foxconn, Bac Ninh, Tata)…"
+                aria-label="Search suppliers"
+              />
+            </div>
+
+            <div class="pill-group" id="country-filters" role="group" aria-label="Filter by country">
+              <button type="button" class="filter-pill active" data-filter-country="all">All Focus Markets</button>
+              <button type="button" class="filter-pill" data-filter-country="China mainland">China mainland</button>
+              <button type="button" class="filter-pill" data-filter-country="Vietnam">Vietnam</button>
+              <button type="button" class="filter-pill" data-filter-country="India">India</button>
+              <button type="button" class="filter-pill" data-filter-country="triple">Triple-Hub</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="pill-group" id="status-filters" role="group" aria-label="Filter by movement status">
+              <button type="button" class="filter-pill active" data-filter-status="all">All Changes</button>
+              <button type="button" class="filter-pill" data-filter-status="entered">Entered Focus Market</button>
+              <button type="button" class="filter-pill" data-filter-status="exited">Exited Focus Market</button>
+              <button type="button" class="filter-pill" data-filter-status="expanded">Province Expansion</button>
+              <button type="button" class="filter-pill" data-filter-status="contracted">Province Contraction</button>
+              <button type="button" class="filter-pill" data-filter-status="shifted">Relocated / Shifted</button>
+            </div>
+            <button id="btn-reset-filters" class="btn" type="button" style="display:none;">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="table-status-bar">
+          <span id="table-count" class="tabular">Showing 173 suppliers</span>
+          <button id="btn-export-filtered" class="btn" type="button">
+            Download Filtered CSV
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">Supplier <span class="sort-indicator">↕</span></th>
+                <th class="sortable" data-sort="china">China mainland <span class="sort-indicator">↕</span></th>
+                <th class="sortable" data-sort="vietnam">Vietnam <span class="sort-indicator">↕</span></th>
+                <th class="sortable" data-sort="india">India <span class="sort-indicator">↕</span></th>
+                <th class="sortable" data-sort="change">Key YoY Change <span class="sort-indicator">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="supplier-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 6: Methodology & Data Hygiene -->
+    <section id="methodology" class="section">
+      <article class="card">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <div class="section-kicker">Section 05 · Transparency &amp; Rigor</div>
+            <h2 class="section-title" style="font-size:20px;">Methodology &amp; Data Hygiene Notes</h2>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="method-col">
+            <h3>Primary Sources</h3>
+            <ul>
+              <li><strong>FY2022:</strong> <em>Apple-Supplier-List_2022.pdf</em> (25 pages, © 2023 Apple Inc., 188 unique suppliers, 98% of direct spend).</li>
+              <li><strong>FY2023:</strong> <em>Apple-Supplier-List_2023.pdf</em> (27 pages, © 2024 Apple Inc., 187 unique suppliers, 98% of direct spend).</li>
+              <li>Every supplier and country/province entry was structured verbatim and audited via automated reconciliation checks (<code>scripts/verify_data.mjs</code>).</li>
+            </ul>
+          </div>
+          <div class="method-col">
+            <h3>Metric Definitions &amp; Caveats</h3>
+            <ul>
+              <li><strong>Unique Suppliers:</strong> Distinct company rows with at least one facility listed in that country.</li>
+              <li><strong>Supplier-Region Sites:</strong> Sum of unique province/state/city listings per supplier (not physical factory counts).</li>
+              <li><strong>Scope Limit:</strong> Supplier lists reflect presence by fiscal year-end and do not disclose dollar spend, unit volume, or headcount. Support sites may be included alongside manufacturing sites.</li>
+            </ul>
+          </div>
+          <div class="method-col">
+            <h3>Entity &amp; Reporting Normalizations</h3>
+            <ul id="data-hygiene-list"></ul>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <span>Independent portfolio analysis built from public Apple Inc. supplier disclosures. Not affiliated with or endorsed by Apple Inc.</span>
+          <span>Prepared for Supply Chain, Operations &amp; Analytics Portfolio</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Floating Tooltip -->
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Slide-Over Supplier Detail Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="supplier-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker">Supplier Global Footprint Diff · FY2022 vs. FY2023</div>
+        <h2 id="drawer-title" class="drawer-title">Supplier Name</h2>
+      </div>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close supplier details">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
